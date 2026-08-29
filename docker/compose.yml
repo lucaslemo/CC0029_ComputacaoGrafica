@@ -1,0 +1,25 @@
+services:
+  cg:
+    build:
+      context: .
+      args:
+        UID: "${UID:-1000}"
+        GID: "${GID:-1000}"
+    environment:
+      DISPLAY: "${DISPLAY:-:0}"
+      WAYLAND_DISPLAY: "${WAYLAND_DISPLAY:-wayland-0}"
+      XDG_RUNTIME_DIR: /mnt/wslg/runtime-dir
+      LD_LIBRARY_PATH: /usr/lib/wsl/lib
+      # Descomente se a janela nao abrir / der erro de GL (forca render em software):
+      # LIBGL_ALWAYS_SOFTWARE: "1"
+    volumes:
+      - ..:/projeto
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /mnt/wslg:/mnt/wslg
+      - /usr/lib/wsl:/usr/lib/wsl:ro
+      - cg-build:/build
+    devices:
+      - /dev/dxg:/dev/dxg
+
+volumes:
+  cg-build:
